@@ -40,7 +40,7 @@ transform:translate(-50%,0);transition:opacity .4s;color:#ae4b3d}
 #parcel,.picture,#model{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%)}
 #parcel{width:calc(85*var(--k));aspect-ratio:1;pointer-events:none}
 #float{width:100%;height:100%;animation:float 3.05s ease-in-out infinite}
-#float img{position:absolute;inset:0}
+#float img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #shade,.shadow{position:absolute;bottom:-3%;width:80%;height:12%;left:10%;background:radial-gradient(ellipse,#95341344,transparent 69%);filter:blur(5px);border-radius:50%;animation:pulse 3.05s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.57;scale:.85}}
 @keyframes float{0%,100%{transform:translateY(0%) rotate(-1.3deg)}50%{transform:translateY(-3%) rotate(1.25deg)}}
@@ -69,7 +69,7 @@ transform:translate(-50%,0);transition:opacity .4s;color:#ae4b3d}
 #model .shadow{bottom:0;animation:none}
 #tools{display:none;pointer-events:none;position:absolute;left:0;bottom:0;width:100%;height:100%}
 #tools .hint{font-size:clamp(14px,min(3.8vw,2.1vh),18px);bottom:max(6.6%,calc(14px + env(safe-area-inset-bottom)))}
-#tools button,#sound{pointer-events:auto;position:absolute;right:max(14px,3vw);top:max(16px,env(safe-area-inset-top));display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff9eaaa;box-shadow:0 2px 7px #ad372118}
+#tools button,#sound{pointer-events:auto;position:absolute;right:max(14px,3vw,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff9eaaa;box-shadow:0 2px 7px #ad372118}
 #tools button svg,#sound svg{width:24px;height:24px}
 #sound{right:auto;left:max(14px,3vw,env(safe-area-inset-left));z-index:8}
 #sound[hidden],#sound[aria-pressed="true"] .waves,#sound[aria-pressed="false"] .muted{display:none}
@@ -116,14 +116,14 @@ transform:translate(-50%,0);transition:opacity .4s;color:#ae4b3d}
  .open:not(.show) #title{top:11.5%;width:80vw}
  #title{top:17.9%;width:93vw}#subtitle{top:calc(17.9% + 11.5vw)}
  .show #title{top:14%;width:79vw}
- #tools button{top:max(9px,env(safe-area-inset-top));right:10px}
- #sound{top:max(9px,env(safe-area-inset-top));left:10px}
+ #tools button{top:max(9px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+ #sound{top:max(9px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left))}
  .hint{bottom:16%}
 }
 @media(max-height:510px) and (orientation:landscape){
- #title{width:60vh;top:11%}#subtitle{display:none} #parcel{top:52%;width:60vh}.hint{bottom:5%;font-size:14px}
+ #title{width:60vh;top:11%}#subtitle{display:none} #parcel{top:52%;width:60vh}.hint{bottom:max(5%,calc(10px + env(safe-area-inset-bottom)));font-size:14px}
  .gallery{top:51%;height:50vh;width:81vh} .show #title{top:9%;width:45vh}#model{top:51%;width:72vh;height:72vh}
- #tools .hint{bottom:4%}
+ #tools .hint{bottom:max(4%,calc(10px + env(safe-area-inset-bottom)))}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 </style>
@@ -143,7 +143,7 @@ transform:translate(-50%,0);transition:opacity .4s;color:#ae4b3d}
 <p id="subtitle">愿你新的一岁，天天有甜头</p>
 <button type="button" id="opening" aria-label="点一下，拆开礼物">
  <span id="parcel"><span id="shade"></span><span id="float" style="display:block;position:relative">
-  <img id="base" alt=""><img id="lid" alt=""><img id="whole" width="1200" height="1200" fetchpriority="high" decoding="async" src="assets/gift.0025e71c18.webp" alt="系着红色蝴蝶结的生日礼盒">
+  <img id="base" alt=""><img id="lid" alt=""><img id="whole" fetchpriority="high" decoding="async" src="assets/gift.0025e71c18.webp" alt="系着红色蝴蝶结的生日礼盒">
  </span></span>
  <span class="gallery">
   <span class="picture photoA"><span class="photo" style="display:block"><img id="original" alt="Jellycat Yummy Mouse 官方正面照"></span><span class="stick"></span>
